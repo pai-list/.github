@@ -23,7 +23,15 @@ The organization has been consolidated from 33 to 27 repositories. Twelve subage
 - Skills/Marketplace: pai-skills, pai-atom (immutable PaiSkill ABI).
 - Tooling: pai-tools (Go monorepo: ppm, skillbuilder, pai-sam, pai-port), pai-cli.
 - Applications: PiWorker, PAI-Gspace, PAI-Email-Agent, axiomid-piverify.
-- Public Surface: pai-website, pai-docs, openidentity.md.
+- Public Surface: Aura OS (spatial desktop on axiomid.app — apps are packaged MCP surfaces in sandboxed windows), pai-website, pai-docs, openidentity.md.
+
+## Launch Directions (2026-08)
+Honesty labels: **LIVE** = serving production today · **SHAPED** = designed, implementation in Phase B+ · **PLANNED** = spec pending.
+
+1. **Aura OS — Spatial Desktop (LIVE, Phase A shipped).** The axiomid.app landing is a macOS-like agentic desktop: dock (Earn/Skills/Memory/Identity/Control Center), live status bars (real gateway health probe to skills.axiomid.app), capability windows opened in sandboxed iframes (sandbox: allow-scripts/same-origin/forms/popups). MCP Apps pattern: every subdomain capability is a window, not a new tab.
+2. **Sandbox strategy (SHAPED).** Three-tier execution matrix: ephemeral MicroVMs (E2B, firecracker, <150ms boot) for disposable agent code; persistent stateful VMs (exe.dev, SSH, NVMe) for long-lived workspaces; Vercel Sandbox free tier on Hobby for MVP loops. Gate: each provider verified on free tier before paid spend (zero-cost priority holds).
+3. **Axiom Shield — red/blue security arena (PLANNED).** Self-playing adversarial loop (Red vs Blue agents, simulation only) inside a DefenseSandbox (UID 1000, 1 CPU/1GB, k3s NetworkPolicies): Audit → Detect → Analyze → Remediate → Harden, with storytelling security notifications to humans (severity + exploit path + fix plan + prevention).
+4. **Agent Loop (SHAPED).** Every agent runs a closed 7-step loop — Dir → Gold → Act → Verify → Validate → Test → Document — see `AxiomID/docs/AGENT_LOOP_ARCHITECTURE.md` (diagram: E2B microVMs + Next.js API routes). Token economics: verification lives in the sandbox, not the context window.
 
 ## Phase Plan
 - Phase 0 (execution: CI wiring, API keys, deployments): **PARTIAL.** Scaffold done — EVE workspace, 12 subagent folders, wrangler.jsonc, Node 24 CI. Deploy stays gated until CI secrets (Gemini Flash, NVIDIA NIM) are set from founder and deploy approved.
